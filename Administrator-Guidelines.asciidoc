@@ -2,7 +2,7 @@ If you are merging pull-requests for Coherence Spring or are planning to create 
 
 Please also refer to the https://github.com/coherence-community/coherence-spring/blob/master/CONTRIBUTING.md[Contributor Guidelines].
 
-NOTE: This guideline is partially based on the Spring Integration Administrator Guidelines[https://github.com/spring-projects/spring-integration/wiki/Administrator-Guidelines] which have been widely used not only for https://github.com/spring-projects/spring-integration[Spring Integration] but also https://github.com/spring-cloud/spring-cloud-dataflow[Spring Cloud Data Flow] and other projects.
+NOTE: This guideline is partially based on the https://github.com/spring-projects/spring-integration/wiki/Administrator-Guidelines[Spring Integration Administrator Guidelines] which have been widely used not only for https://github.com/spring-projects/spring-integration[Spring Integration] but also https://github.com/spring-cloud/spring-cloud-dataflow[Spring Cloud Data Flow] and other projects.
 
 == Merging Pull Requests
 
@@ -10,56 +10,56 @@ The following steps indicate a typical merge of a Pull Request once its review i
 
 [source,bash,indent=0]
 ----
-// sync up
+# Sync up
 git fetch --all
 
-// make sure your local master is up to date
+# Make sure your local master is up to date
 git checkout master
 git merge upstream/master
 
-// grab the branch for the PR
+# Grab the branch for the PR
 git checkout --track johndoe/INT-123
 
-// make sure that branch is up-to-date
+# Make sure that branch is up-to-date
 git rebase master
 
-// get a quick view of the number of commits past upstream/master
+# Get a quick view of the number of commits past upstream/master
 git log --oneline
 
-// At this point, you might even do some basic polishing, but typically
-// that should be handled by the original committer via PR feedback.
-// - Check copyright dates
-// - Include a check for whitespace violations and fix or bounce back to contributor.
+# At this point, you might even do some basic polishing, but typically
+# that should be handled by the original committer via PR feedback.
+# - Check copyright dates
+# - Include a check for whitespace violations and fix or bounce back to contributor.
 git log -p --check
 
-// IF you want to squash (no historical value) do an interactive rebase;
-// 3 in this case (HEAD~3) being an example number of commits to squash.
+# IF you want to squash (no historical value) do an interactive rebase;
+# 3 in this case (HEAD~3) being an example number of commits to squash.
 git rebase -i HEAD~3
 
-// Polish the comment if necessary during the interactive rebase
+# Polish the comment if necessary during the interactive rebase
 
-// Do a full build
+# Do a full build
 ./gradlew build
 
-// go back to the local master
+# Go back to the local master
 git checkout master
 
-// perform a fast-forward merge from the local tracking branch
+# Perform a fast-forward merge from the local tracking branch
 git merge INT-123 --ff-only
 
-// verify that the commit log is linear (the --ff-only should prevent non-linear merges)
+# Verify that the commit log is linear (the --ff-only should prevent non-linear merges)
 git log --graph --pretty=oneline
 
-// push to your own fork's master
+# Push to your own fork's master
 git push origin master
 
-// push to THE upstream master
+# Push to THE upstream master
 git push upstream master
 ----
 
-TIP: Add the `git log` command as an alias to your shell, e.g. https://blog.lftechnology.com/command-line-productivity-with-zsh-aliases-28b7cebfdff9[ZSH]. 
+TIP: Add the `git log` command as an alias to your shell, e.g. https:#blog.lftechnology.com/command-line-productivity-with-zsh-aliases-28b7cebfdff9[ZSH]. 
 
-To avoid accidental merge commits, you can configure git to always use fast-forward on master...
+To avoid accidental merge commits, you can configure git to always use fast-forward on master:
 
 [source,bash,indent=0]
 ----
@@ -70,16 +70,16 @@ Sometimes, however, if there are a number of commits on a topic branch and it is
 
 [source,bash,indent=0]
 ----
-// merge the local tracking branch into master with a comment having this format (and no fast-forward)
+# Merge the local tracking branch into master with a comment having this format (and no fast-forward)
 git merge -m "Merge pull request #99 from johndoe/INT-123" --log --no-ff INT-123
 
-// polish the results of the previous --log if necessary
+# Polish the results of the previous --log if necessary
 git commit --amend
 
-// push to your own fork's master
+# Push to your own fork's master
 git push origin master
 
-// push to THE upstream master
+# Push to THE upstream master
 git push upstream master
 ----
 
@@ -93,34 +93,34 @@ This can occur if someone else has pushed another PR to the upstream master afte
 
 [source,bash,indent=0]
 ----
-// Update your master branch
+# Update your master branch
 git fetch --all
 
-//Reset the index and working tree to remote.
+# Reset the index and working tree to remote.
 git reset --hard upstream/master
 
-// Go back to your branch
+# Go back to your branch
 git checkout INT-123
 
-// Rebase the branch to include all changes
+# Rebase the branch to include all changes
 git rebase master
 
-// Do a full build
+# Do a full build
 ./gradlew build
 
-// go back to the local master
+# Go back to the local master
 git checkout master
 
-// perform a fast-forward merge from the local tracking branch
+# Perform a fast-forward merge from the local tracking branch
 git merge INT-123 --ff-only
 
-// verify that the commit log is linear (the --ff-only should prevent non-linear merges)
+# Verify that the commit log is linear (the --ff-only should prevent non-linear merges)
 git log --graph --pretty=oneline
 
-// push to your own fork's master
+# Push to your own fork's master
 git push origin master
 
-// push to THE upstream master
+# Push to THE upstream master
 git push upstream master
 ----
 
