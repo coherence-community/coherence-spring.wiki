@@ -1,0 +1,5 @@
+== Development Tips
+
+=== Writing Documentation
+
+- Check the documentation periodically for broken links, e.g. using: https://github.com/filiph/linkcheck
