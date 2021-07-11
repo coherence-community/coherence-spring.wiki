@@ -1,0 +1,10 @@
+== Release Process
+
+Coherence Spring uses the _Nexus Staging Maven Plugin_ to deploy releases to Maven Central:
+
+https://central.sonatype.org/publish/publish-maven/
+
+Release steps:
+
+- `mvn release:prepare`
+- `mvn release:perform -Darguments="-P-deploy-website"`
