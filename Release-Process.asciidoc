@@ -6,5 +6,5 @@ https://central.sonatype.org/publish/publish-maven/
 
 Release steps:
 
-- `mvn release:prepare`
-- `mvn release:perform -Darguments="-P-deploy-website"`
+- `./mvnw release:prepare -Darguments="-Dskip-sign-artifacts=false -Psign"`
+- `./mvnw release:perform -Darguments="-Dskip-sign-artifacts=false -Psign"`
