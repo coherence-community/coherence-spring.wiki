@@ -8,3 +8,10 @@ Release steps:
 
 - `./mvnw release:prepare -Darguments="-Dskip-sign-artifacts=false -Psign"`
 - `./mvnw release:perform -Darguments="-Dskip-sign-artifacts=false -Psign"`
+
+Rollback:
+
+- `./mvnw release:rollback`
+or
+- `./mvnw release:abort`
+- `./mvnw release:clean`
